@@ -87,9 +87,10 @@
       "completedAt": "2025-11-12T01:00:00Z"
     },
     "TASK-1.14": {
-      "status": "pending",
+      "status": "completed",
       "assignedAgent": "testing-agent",
-      "githubIssue": 14
+      "githubIssue": 14,
+      "completedAt": "2025-11-11T20:45:00Z"
     },
     "TASK-1.15": {
       "status": "completed",
@@ -202,11 +203,11 @@
   ],
   "progress": {
     "totalTasks": 18,
-    "completed": 16,
+    "completed": 17,
     "inProgress": 0,
-    "pending": 2,
+    "pending": 1,
     "blocked": 0,
-    "percentComplete": 88.89
+    "percentComplete": 94.44
   },
   "currentWave": 6,
   "executionWaves": [

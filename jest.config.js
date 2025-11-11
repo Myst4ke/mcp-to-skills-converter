@@ -32,6 +32,9 @@ export default {
       statements: 80,
     },
   },
+  transformIgnorePatterns: [
+    'node_modules/(?!(ora|chalk|chalk-template|strip-ansi|ansi-regex|is-unicode-supported|string-width|emoji-regex|ansi-styles|cli-cursor|cli-spinners|log-symbols|stdin-discarder|wcwidth)/)',
+  ],
   verbose: true,
   testTimeout: 10000,
 };
