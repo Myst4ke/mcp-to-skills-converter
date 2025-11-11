@@ -143,10 +143,80 @@ MAX_RETRY_ATTEMPTS=5
 
 ### MCP Finder
 
+The MCP Finder helps you discover Model Context Protocol servers across multiple sources with intelligent fuzzy search.
+
+#### Quick Start
+
 Search for MCPs:
 ```bash
-npm run mcp-finder -- search "database"
+npm run mcp-finder search "database"
 ```
+
+Search with options:
+```bash
+# Verbose output with more results
+npm run mcp-finder search "filesystem" --verbose --max-results=10
+
+# Show similarity scores
+npm run mcp-finder search "github" --show-scores
+
+# Local-only search (offline mode)
+npm run mcp-finder search "slack" --no-github --no-npm
+
+# Use GitHub token for higher rate limits
+npm run mcp-finder search "server" --github-token=ghp_your_token
+```
+
+#### Features
+
+- **Multi-source search**: Searches npm, GitHub, and local installations simultaneously
+- **Fuzzy matching**: Handles typos and partial names intelligently
+- **Fast results**: Parallel queries with smart caching
+- **Offline support**: Graceful fallback to local search
+- **Interactive CLI**: Color-coded output with progress indicators
+
+#### CLI Options
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--verbose` | Enable verbose output | `false` |
+| `--no-color` | Disable colored output | `false` |
+| `--show-scores` | Display similarity scores | `false` |
+| `--max-results=N` | Maximum results to display | `5` |
+| `--github-token=TOKEN` | GitHub API token | None |
+| `--no-github` | Disable GitHub search | `false` |
+| `--no-npm` | Disable npm search | `false` |
+| `--no-local` | Disable local scan | `false` |
+
+#### Programmatic Usage
+
+```typescript
+import { searchCommand, searchAndSelect } from './cli/search-command';
+
+// Basic search
+const results = await searchCommand('filesystem');
+
+// Search with options
+const results = await searchCommand('database', {
+  verbose: true,
+  maxResults: 10,
+  showScores: true
+});
+
+// Interactive selection
+const { selected, cancelled } = await searchAndSelect('github');
+if (!cancelled) {
+  console.log(`Selected: ${selected.name}`);
+}
+```
+
+#### Documentation
+
+For detailed documentation, see [docs/mcp-finder.md](docs/mcp-finder.md):
+- Complete API reference
+- Configuration options
+- Troubleshooting guide
+- Advanced examples
 
 ## Development
 
