@@ -10,6 +10,8 @@
 import ora from 'ora';
 import { findMCPs } from '../services/mcp-finder.js';
 import { formatSearchHeader, formatSearchResults, formatEmptyResults, formatSearchError, formatSeparator, } from '../utils/cli-formatter.js';
+import { promptForSelection, } from './selection-prompt.js';
+import { validateQuery } from '../utils/input-validator.js';
 /**
  * Execute MCP search command
  *
@@ -45,12 +47,20 @@ export async function searchCommand(query, options = {}) {
     const { verbose = false, noColor = false, maxResults = 5, githubToken, includeGitHub = true, includeNpm = true, includeLocal = true, showScores = false, } = options;
     // Determine if we should use color (enabled by default unless explicitly disabled)
     const useColor = !noColor;
-    // Validate query
-    if (!query || query.trim().length === 0) {
-        const errorMessage = formatSearchError(new Error('Search query cannot be empty'), useColor);
+    // Validate and sanitize query
+    const validationResult = validateQuery(query, {
+        minLength: 1,
+        maxLength: 100,
+        allowSpecialChars: true,
+        strict: false,
+    });
+    if (!validationResult.valid) {
+        const errorMessage = formatSearchError(new Error(validationResult.error || 'Invalid search query'), useColor);
         console.error(errorMessage);
-        throw new Error('Search query cannot be empty');
+        throw new Error(validationResult.error || 'Invalid search query');
     }
+    // Use sanitized query for search
+    const sanitizedQuery = validationResult.sanitized;
     // Configure MCP finder
     const finderConfig = {
         maxResults,
@@ -64,19 +74,19 @@ export async function searchCommand(query, options = {}) {
     let spinner;
     if (!verbose) {
         spinner = ora({
-            text: `Searching for MCPs matching "${query}"...`,
+            text: `Searching for MCPs matching "${sanitizedQuery}"...`,
             color: 'cyan',
         }).start();
     }
     try {
-        // Execute search
-        const results = await findMCPs(query, finderConfig);
+        // Execute search with sanitized query
+        const results = await findMCPs(sanitizedQuery, finderConfig);
         // Stop spinner on success
         if (spinner) {
             spinner.succeed(`Search completed`);
         }
-        // Display results
-        displayResults(query, results, {
+        // Display results (use sanitized query for display)
+        displayResults(sanitizedQuery, results, {
             color: useColor,
             showScores,
             maxResults,
@@ -93,6 +103,61 @@ export async function searchCommand(query, options = {}) {
         console.error('\n' + errorMessage);
         throw error;
     }
+}
+/**
+ * Execute MCP search with interactive selection
+ *
+ * This function combines search and selection into a single workflow.
+ * It performs the search, displays results, and prompts the user to
+ * select an MCP or cancel.
+ *
+ * @param query - Search query string
+ * @param options - Command options
+ * @returns Promise resolving to selection result
+ *
+ * @example
+ * ```typescript
+ * // Search with interactive selection
+ * const { selected, cancelled } = await searchAndSelect('filesystem');
+ *
+ * if (cancelled) {
+ *   console.log('Search cancelled');
+ *   return;
+ * }
+ *
+ * console.log(`Installing ${selected.name}...`);
+ * ```
+ */
+export async function searchAndSelect(query, options = {}) {
+    // Execute search
+    const results = await searchCommand(query, {
+        ...options,
+        interactive: false, // Don't trigger selection within searchCommand
+    });
+    // Handle empty results
+    if (results.length === 0) {
+        return {
+            selected: null,
+            cancelled: true,
+            selectedIndex: -1,
+        };
+    }
+    // Prepare selection options
+    const selectionOptions = {
+        color: !options.noColor,
+        requireConfirmation: options.requireConfirmation ?? true,
+        allowCancel: options.allowCancel ?? true,
+    };
+    // Prompt for selection
+    console.log(''); // Empty line for spacing
+    const result = await promptForSelection(results, selectionOptions);
+    // Handle cancellation
+    if (result.cancelled) {
+        console.log(options.noColor
+            ? '\nSearch cancelled by user'
+            : '\n' + require('chalk').default.yellow('Search cancelled by user'));
+    }
+    return result;
 }
 /**
  * Display search results in formatted output

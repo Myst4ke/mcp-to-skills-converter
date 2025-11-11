@@ -222,7 +222,7 @@ export class Cache<T> {
    * @returns Number of entries removed
    */
   private cleanupExpired(): number {
-    const before = this.cache.size;
+    // const before = this.cache.size; // Tracked but not used
     const expiredKeys: string[] = [];
 
     for (const [key, entry] of this.cache.entries()) {

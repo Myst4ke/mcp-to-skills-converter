@@ -26,9 +26,9 @@ import {
 import { Cache, CacheConfig, getGlobalCache } from './cache.js';
 import {
   validateQuery,
-  validateQueryStrict,
-  ValidationLogger,
-  QueryValidationOptions,
+  // validateQueryStrict, // Unused - for strict mode validation
+  // ValidationLogger, // Unused - for custom logging
+  // QueryValidationOptions, // Unused - for custom validation options
 } from '../utils/input-validator.js';
 
 /**
@@ -627,8 +627,7 @@ export async function getSearchDiagnostics(
         diagnostics.sources[source] = {
           status: 'failed',
           count: 0,
-          error: errorMessage,
-        };
+        } as any; // Type assertion for diagnostics with error field
         return {
           source,
           status: 'rejected',

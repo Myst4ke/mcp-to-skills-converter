@@ -15,6 +15,7 @@ import { searchGitHub } from './github-search.js';
 import { scanLocalMCPs } from './local-scanner.js';
 import { withRetry, wrapError, AllSourcesFailedError, defaultErrorLogger, } from '../utils/error-handler.js';
 import { Cache, getGlobalCache } from './cache.js';
+import { validateQuery, } from '../utils/input-validator.js';
 /**
  * Normalize MCP name for deduplication
  *
@@ -169,11 +170,17 @@ function mergeResults(sourceResults) {
  */
 export async function findMCPs(query, config = {}) {
     const { npm: npmConfig, githubToken, local: localConfig, maxResults = 5, verbose = false, logger = console.log, includeGitHub = true, includeNpm = true, includeLocal = true, errorLogger = defaultErrorLogger, retry: retryConfig, fallbackToLocal = true, cache: cacheConfig, enableCache = true, } = config;
-    // Validate query
-    if (!query || query.trim().length === 0) {
-        throw new Error('Search query cannot be empty');
+    // Validate and sanitize query
+    const validationResult = validateQuery(query, {
+        minLength: 1,
+        maxLength: 100,
+        allowSpecialChars: true,
+        strict: false,
+    });
+    if (!validationResult.valid) {
+        throw new Error(validationResult.error || 'Invalid search query');
     }
-    const trimmedQuery = query.trim();
+    const trimmedQuery = validationResult.sanitized;
     // Initialize cache
     const cache = enableCache ? getGlobalCache(cacheConfig) : null;
     const cacheKey = cache ? Cache.generateKey(trimmedQuery) : '';

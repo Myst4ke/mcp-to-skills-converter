@@ -376,7 +376,7 @@ export function wrapError(
     message.includes('ECONNREFUSED') ||
     message.includes('network')
   ) {
-    return new NetworkError(fullMessage, source, originalError);
+    return new NetworkError(fullMessage, source as 'npm' | 'github' | 'unknown', originalError);
   }
 
   if (message.includes('timeout') || message.includes('timed out')) {

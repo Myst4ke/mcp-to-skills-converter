@@ -15,7 +15,7 @@ import {
   pathExists,
   expandTilde,
   getStandardMCPDirectories,
-  findFiles,
+  // findFiles, // Unused - commented out
 } from '../utils/file-system.js';
 
 /**

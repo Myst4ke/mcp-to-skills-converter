@@ -8,7 +8,7 @@
  * @module fuzzy-search
  */
 
-import Fuse from 'fuse.js';
+import Fuse, { IFuseOptions } from 'fuse.js';
 import { MCPSearchResult } from '../types/mcp-search.js';
 
 /**
@@ -20,7 +20,7 @@ import { MCPSearchResult } from '../types/mcp-search.js';
  * - ignoreLocation: Don't penalize matches based on position in string
  * - minMatchCharLength: Require at least 2 consecutive matching characters
  */
-const FUSE_OPTIONS: Fuse.IFuseOptions<MCPSearchResult> = {
+const FUSE_OPTIONS: IFuseOptions<MCPSearchResult> = {
   threshold: 0.4,
   keys: ['name', 'description'],
   includeScore: true,
@@ -158,7 +158,7 @@ export function fuzzySearch(
   }
 
   // Configure fuse.js with custom or default threshold
-  const fuseOptions: Fuse.IFuseOptions<MCPSearchResult> = {
+  const fuseOptions: IFuseOptions<MCPSearchResult> = {
     ...FUSE_OPTIONS,
     threshold,
   };

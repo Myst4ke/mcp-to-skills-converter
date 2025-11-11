@@ -8,6 +8,7 @@
  * @module search-command
  */
 import { MCPSearchResult } from '../types/mcp-search.js';
+import { SelectionResult } from './selection-prompt.js';
 /**
  * Options for the search command
  */
@@ -28,6 +29,12 @@ export interface SearchCommandOptions {
     includeLocal?: boolean;
     /** Show similarity scores */
     showScores?: boolean;
+    /** Enable interactive selection prompt (default: false) */
+    interactive?: boolean;
+    /** Require confirmation before returning selection (default: true) */
+    requireConfirmation?: boolean;
+    /** Allow cancellation in selection (default: true) */
+    allowCancel?: boolean;
 }
 /**
  * Execute MCP search command
@@ -61,6 +68,31 @@ export interface SearchCommandOptions {
  * ```
  */
 export declare function searchCommand(query: string, options?: SearchCommandOptions): Promise<MCPSearchResult[]>;
+/**
+ * Execute MCP search with interactive selection
+ *
+ * This function combines search and selection into a single workflow.
+ * It performs the search, displays results, and prompts the user to
+ * select an MCP or cancel.
+ *
+ * @param query - Search query string
+ * @param options - Command options
+ * @returns Promise resolving to selection result
+ *
+ * @example
+ * ```typescript
+ * // Search with interactive selection
+ * const { selected, cancelled } = await searchAndSelect('filesystem');
+ *
+ * if (cancelled) {
+ *   console.log('Search cancelled');
+ *   return;
+ * }
+ *
+ * console.log(`Installing ${selected.name}...`);
+ * ```
+ */
+export declare function searchAndSelect(query: string, options?: SearchCommandOptions): Promise<SelectionResult>;
 /**
  * Parse command-line arguments and execute search
  *

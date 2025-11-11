@@ -47,7 +47,11 @@
       "Bash(npm install:*)",
       "Bash(\"c:\\Users\\Florian POSEZ\\prog\\mcp-to-skills-converter\\jest.config.js\")",
       "Bash(npm test:*)",
-      "Bash(npx tsx:*)"
+      "Bash(npx tsx:*)",
+      "Bash(findstr:*)",
+      "Bash($null)",
+      "Bash(Select-String \"mock\")",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []
