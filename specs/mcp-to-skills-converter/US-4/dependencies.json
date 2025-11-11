@@ -1,0 +1,319 @@
+{
+  "userStory": "US-4",
+  "userStoryTitle": "MCP Uninstaller",
+  "feature": "mcp-to-skills-converter",
+  "featureTitle": "MCP to Skills Converter",
+  "generatedAt": "2025-11-11T15:00:00Z",
+  "nodes": [
+    {
+      "id": "TASK-4.1",
+      "title": "Implement skill verification before uninstall",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.2",
+      "title": "Create configuration backup system",
+      "type": "backend",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.3",
+      "title": "Implement MCP process detection and termination",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.4",
+      "title": "Implement MCP directory removal",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.5",
+      "title": "Implement configuration file update",
+      "type": "backend",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.6",
+      "title": "Create rollback mechanism",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.7",
+      "title": "Create CLI interface for uninstallation",
+      "type": "backend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.8",
+      "title": "Write unit tests for verification and backup",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.9",
+      "title": "Write integration tests for uninstall workflow",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.10",
+      "title": "Write E2E tests for complete uninstall",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.11",
+      "title": "Write rollback and error recovery tests",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-4.12",
+      "title": "Write uninstaller documentation",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "3h",
+      "status": "todo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TASK-4.1",
+      "to": "TASK-4.7",
+      "type": "blocks",
+      "reason": "CLI needs verification logic before proceeding"
+    },
+    {
+      "from": "TASK-4.2",
+      "to": "TASK-4.5",
+      "type": "blocks",
+      "reason": "Config update requires backup capability"
+    },
+    {
+      "from": "TASK-4.2",
+      "to": "TASK-4.6",
+      "type": "blocks",
+      "reason": "Rollback requires backup system"
+    },
+    {
+      "from": "TASK-4.3",
+      "to": "TASK-4.4",
+      "type": "blocks",
+      "reason": "Process must be stopped before file deletion"
+    },
+    {
+      "from": "TASK-4.4",
+      "to": "TASK-4.6",
+      "type": "blocks",
+      "reason": "Rollback must handle directory removal"
+    },
+    {
+      "from": "TASK-4.4",
+      "to": "TASK-4.7",
+      "type": "blocks",
+      "reason": "CLI orchestrates directory removal"
+    },
+    {
+      "from": "TASK-4.5",
+      "to": "TASK-4.6",
+      "type": "blocks",
+      "reason": "Rollback must handle config updates"
+    },
+    {
+      "from": "TASK-4.5",
+      "to": "TASK-4.7",
+      "type": "blocks",
+      "reason": "CLI orchestrates config updates"
+    },
+    {
+      "from": "TASK-4.1",
+      "to": "TASK-4.8",
+      "type": "blocks",
+      "reason": "Unit tests require verification implementation"
+    },
+    {
+      "from": "TASK-4.2",
+      "to": "TASK-4.8",
+      "type": "blocks",
+      "reason": "Unit tests require backup implementation"
+    },
+    {
+      "from": "TASK-4.7",
+      "to": "TASK-4.9",
+      "type": "blocks",
+      "reason": "Integration tests require complete CLI"
+    },
+    {
+      "from": "TASK-4.7",
+      "to": "TASK-4.10",
+      "type": "blocks",
+      "reason": "E2E tests require complete CLI"
+    },
+    {
+      "from": "TASK-4.7",
+      "to": "TASK-4.12",
+      "type": "blocks",
+      "reason": "Documentation requires complete implementation"
+    },
+    {
+      "from": "TASK-4.6",
+      "to": "TASK-4.11",
+      "type": "blocks",
+      "reason": "Rollback tests require rollback implementation"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Safety Mechanisms",
+      "description": "Core safety features before any destructive operations",
+      "tasks": ["TASK-4.1", "TASK-4.2", "TASK-4.3"],
+      "effortHours": 8,
+      "parallelizable": true,
+      "notes": "All three can run in parallel - no dependencies between them"
+    },
+    {
+      "phase": 2,
+      "name": "Core Removal",
+      "description": "Directory deletion, config update, and rollback",
+      "tasks": ["TASK-4.4", "TASK-4.5", "TASK-4.6"],
+      "effortHours": 11,
+      "parallelizable": false,
+      "notes": "Sequential execution with dependencies"
+    },
+    {
+      "phase": 3,
+      "name": "User Interface",
+      "description": "CLI orchestration of uninstall workflow",
+      "tasks": ["TASK-4.7"],
+      "effortHours": 3,
+      "parallelizable": false,
+      "notes": "Requires all core functionality complete"
+    },
+    {
+      "phase": 4,
+      "name": "Testing & Documentation",
+      "description": "Comprehensive testing and documentation",
+      "tasks": ["TASK-4.8", "TASK-4.9", "TASK-4.10", "TASK-4.11", "TASK-4.12"],
+      "effortHours": 18,
+      "parallelizable": true,
+      "notes": "Tests can run in parallel; documentation can run alongside"
+    }
+  ],
+  "parallelGroups": [
+    {
+      "group": "Safety Mechanisms",
+      "description": "Independent safety features",
+      "tasks": ["TASK-4.1", "TASK-4.2", "TASK-4.3"],
+      "canStartAfter": [],
+      "effortHours": 8
+    },
+    {
+      "group": "Testing Suite",
+      "description": "All tests can run in parallel",
+      "tasks": ["TASK-4.8", "TASK-4.9", "TASK-4.11"],
+      "canStartAfter": ["TASK-4.6", "TASK-4.7"],
+      "effortHours": 10
+    }
+  ],
+  "criticalPath": [
+    "TASK-4.2",
+    "TASK-4.5",
+    "TASK-4.6",
+    "TASK-4.7",
+    "TASK-4.10"
+  ],
+  "summary": {
+    "totalTasks": 12,
+    "byType": {
+      "backend": 7,
+      "testing": 4,
+      "infrastructure": 1
+    },
+    "byPriority": {
+      "P1": 11,
+      "P2": 1
+    },
+    "bySpecialty": {
+      "api": 4,
+      "config": 2,
+      "component": 1,
+      "unit": 1,
+      "integration": 2,
+      "e2e": 1,
+      "documentation": 1
+    },
+    "totalEffortHours": 40,
+    "totalEffortDays": "5 days",
+    "withParallelization": "3 days (2 developers)"
+  },
+  "risks": [
+    {
+      "risk": "Data Loss",
+      "impact": "high",
+      "probability": "low",
+      "mitigation": "Always backup config, verify before delete, rollback capability",
+      "affectedTasks": ["TASK-4.4", "TASK-4.5"]
+    },
+    {
+      "risk": "Process Termination Failure",
+      "impact": "medium",
+      "probability": "medium",
+      "mitigation": "Graceful then forceful kill, clear error messages",
+      "affectedTasks": ["TASK-4.3", "TASK-4.4"]
+    },
+    {
+      "risk": "Config File Corruption",
+      "impact": "medium",
+      "probability": "low",
+      "mitigation": "Backup before modify, validate after, auto-rollback",
+      "affectedTasks": ["TASK-4.5", "TASK-4.6"]
+    }
+  ],
+  "externalDependencies": [
+    {
+      "dependency": "US-3 (MCP Translator)",
+      "description": "Requires generated skill files to verify before uninstall",
+      "critical": true
+    }
+  ],
+  "version": "1.0"
+}

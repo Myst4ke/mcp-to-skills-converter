@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(test:*)",
+      "Skill(functional-spec-planner:parse-functional-spec)",
+      "Bash(mkdir:*)",
+      "Bash(cat:*)",
+      "Bash(node -e:*)",
+      "SlashCommand(/functional-spec-planner:spec-generate-tasks mcp-to-skills-converter/US-1)",
+      "SlashCommand(/functional-spec-planner:spec-generate-tasks:*)",
+      "Skill(functional-spec-planner:decompose-user-story)",
+      "Skill(functional-spec-planner:generate-task-documentation)",
+      "Skill(functional-spec-planner:create-github-issues-from-tasks)",
+      "Bash(git remote:*)",
+      "Bash(gh:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(for i in {19..35})",
+      "Bash(do)",
+      "Bash(echo:*)",
+      "Bash(done)",
+      "Bash(gh --version:*)",
+      "Bash(gh auth status:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh auth:*)",
+      "Bash(gh issue create:*)",
+      "Skill(spec-implementer:parse-spec-structure)",
+      "Skill(spec-implementer:generate-capability-skills)",
+      "Skill(spec-implementer:generate-implementation-agents)",
+      "Bash(git checkout:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat(US-1): TASK-1.1 - Define MCPSearchResult data model\n\n- Created TypeScript interfaces for MCP search results\n- Added supporting types for source and metadata\n- Implemented type guards for validation\n- Added comprehensive JSDoc documentation\n\nCloses #1\n\nGenerated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git log:*)",
+      "Bash(cd:*)",
+      "Bash(git commit:*)",
+      "Bash(git reset:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat(US-1): TASK-1.4 - Create GitHub API search service\n\nImplemented comprehensive GitHub API search service with the following features:\n\n- Query GitHub REST API for MCP repositories using search terms\n- Parse repository metadata to MCPSearchResult format\n- Support optional GitHub token for authentication (increased rate limits)\n- Implement 5-second timeout with configurable retry logic\n- Handle rate limiting with exponential backoff\n- Cache results for 24 hours to reduce API calls\n- Gracefully handle API errors with detailed error messages\n- Fetch package.json from repositories for additional metadata\n- Support filtering by topics (mcp, model-context-protocol)\n- Sort results by stars (most popular first)\n\nTechnical implementation:\n- Uses http-client utility for reliable HTTP requests\n- Implements in-memory caching with TTL and max size\n- Provides cache statistics and clear functions\n- Comprehensive error handling for timeouts, rate limits, network errors\n- Detailed debug logging when enabled\n- Type-safe interfaces for GitHub API responses\n\nFiles modified:\n- src/services/github-search.ts (new)\n- specs/mcp-to-skills-converter/US-1/.impl-state.json (updated)\n\nCloses #4\n\nGenerated with Claude Code (https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git restore:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

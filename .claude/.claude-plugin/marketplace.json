@@ -1,0 +1,21 @@
+{
+  "owner": {
+    "name": "Florian-Silamir",
+    "email": "fposez@silamir.com"
+  },
+  "name": "mcp-to-skills-converter-local-marketplace",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "spec-implementer-generated",
+      "version": "1.0.0",
+      "author": {
+        "name": "Florian-Silamir",
+        "email": "fposez@silamir.com"
+      },
+      "description": "Dynamically generated agents and skills for mcp-to-skills-converter",
+      "tags": ["generated", "runtime", "agent-generation", "skill-generation", "mcp-to-skills-converter", "US-1"],
+      "source": "./spec-implementer-generated"
+    }
+  ]
+}

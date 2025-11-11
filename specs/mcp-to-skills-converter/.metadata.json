@@ -1,0 +1,40 @@
+{
+  "feature": "mcp-to-skills-converter",
+  "featureTitle": "MCP to Skills Converter",
+  "sourceFile": "docs/po_input/idea.md",
+  "parsedAt": "2025-11-11T13:40:00Z",
+  "userStories": [
+    {
+      "id": "US-1",
+      "title": "MCP Finder",
+      "priority": "P1",
+      "storyPoints": 5
+    },
+    {
+      "id": "US-2",
+      "title": "MCP Installer",
+      "priority": "P1",
+      "storyPoints": 5
+    },
+    {
+      "id": "US-3",
+      "title": "MCP Translator",
+      "priority": "P1",
+      "storyPoints": 8
+    },
+    {
+      "id": "US-4",
+      "title": "MCP Uninstaller",
+      "priority": "P1",
+      "storyPoints": 3
+    }
+  ],
+  "totalUserStories": 4,
+  "totalStoryPoints": 21,
+  "totalRequirements": 17,
+  "functionalRequirements": 12,
+  "nonFunctionalRequirements": 5,
+  "dependencies": 3,
+  "status": "parsed",
+  "version": "1.0"
+}

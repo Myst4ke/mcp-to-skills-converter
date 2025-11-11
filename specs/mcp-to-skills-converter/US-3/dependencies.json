@@ -1,0 +1,648 @@
+{
+  "userStory": "US-3",
+  "userStoryTitle": "MCP Translator",
+  "feature": "mcp-to-skills-converter",
+  "generatedAt": "2025-01-11",
+  "nodes": [
+    {
+      "id": "TASK-3.1",
+      "title": "Define MCPTool and ToolSchema data models",
+      "type": "backend",
+      "specialty": "database",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.2",
+      "title": "Implement MCP server lifecycle management",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.3",
+      "title": "Implement MCP tool discovery via tools/list",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.4",
+      "title": "Create tool schema analyzer",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.5",
+      "title": "Implement skill file name generator with sanitization",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.6",
+      "title": "Create skill template engine",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "8h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.7",
+      "title": "Implement skill file writer",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.8",
+      "title": "Create tool validation framework",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P2",
+      "effort": "7h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.9",
+      "title": "Implement token usage estimation",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.10",
+      "title": "Create conversion orchestrator",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.11",
+      "title": "Create progress display component",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.12",
+      "title": "Implement interactive user prompts",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.13",
+      "title": "Create error display formatting",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P2",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.14",
+      "title": "Write unit tests for schema analyzer",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.15",
+      "title": "Write unit tests for template engine",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.16",
+      "title": "Write integration tests for MCP tool discovery",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.17",
+      "title": "Write integration tests for skill generation",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.18",
+      "title": "Write E2E tests for complete conversion workflow",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P2",
+      "effort": "8h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.19",
+      "title": "Write security tests for MCP interaction",
+      "type": "testing",
+      "specialty": "security",
+      "priority": "P2",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.20",
+      "title": "Setup TypeScript configuration for MCP Translator",
+      "type": "infrastructure",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.21",
+      "title": "Install and configure MCP SDK dependencies",
+      "type": "infrastructure",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.22",
+      "title": "Create API documentation for MCP Translator",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.23",
+      "title": "Add inline code documentation and JSDoc comments",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.24",
+      "title": "Setup performance monitoring and logging",
+      "type": "infrastructure",
+      "specialty": "performance",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-3.25",
+      "title": "Create CI/CD pipeline configuration",
+      "type": "infrastructure",
+      "specialty": "config",
+      "priority": "P2",
+      "effort": "3h",
+      "status": "todo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TASK-3.1",
+      "to": "TASK-3.2",
+      "type": "blocks",
+      "reason": "MCP server manager requires MCPTool data models for type definitions"
+    },
+    {
+      "from": "TASK-3.2",
+      "to": "TASK-3.3",
+      "type": "blocks",
+      "reason": "Tool discovery requires running MCP server"
+    },
+    {
+      "from": "TASK-3.3",
+      "to": "TASK-3.4",
+      "type": "blocks",
+      "reason": "Schema analyzer requires discovered tool schemas"
+    },
+    {
+      "from": "TASK-3.4",
+      "to": "TASK-3.6",
+      "type": "blocks",
+      "reason": "Template engine needs analyzed schemas for documentation generation"
+    },
+    {
+      "from": "TASK-3.5",
+      "to": "TASK-3.6",
+      "type": "blocks",
+      "reason": "Template engine needs skill naming for file references"
+    },
+    {
+      "from": "TASK-3.6",
+      "to": "TASK-3.7",
+      "type": "blocks",
+      "reason": "File writer needs generated skill content"
+    },
+    {
+      "from": "TASK-3.7",
+      "to": "TASK-3.8",
+      "type": "blocks",
+      "reason": "Validation requires written skill file to test"
+    },
+    {
+      "from": "TASK-3.7",
+      "to": "TASK-3.9",
+      "type": "blocks",
+      "reason": "Token estimation needs skill file for comparison"
+    },
+    {
+      "from": "TASK-3.2",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses MCP lifecycle management"
+    },
+    {
+      "from": "TASK-3.3",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses tool discovery"
+    },
+    {
+      "from": "TASK-3.4",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses schema analysis"
+    },
+    {
+      "from": "TASK-3.6",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses template engine"
+    },
+    {
+      "from": "TASK-3.7",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses file writer"
+    },
+    {
+      "from": "TASK-3.8",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses validation framework"
+    },
+    {
+      "from": "TASK-3.9",
+      "to": "TASK-3.10",
+      "type": "blocks",
+      "reason": "Orchestrator uses token estimation"
+    },
+    {
+      "from": "TASK-3.10",
+      "to": "TASK-3.11",
+      "type": "blocks",
+      "reason": "Progress display subscribes to orchestrator events"
+    },
+    {
+      "from": "TASK-3.11",
+      "to": "TASK-3.12",
+      "type": "blocks",
+      "reason": "User prompts integrate with progress display"
+    },
+    {
+      "from": "TASK-3.11",
+      "to": "TASK-3.13",
+      "type": "blocks",
+      "reason": "Error display integrates with progress display"
+    },
+    {
+      "from": "TASK-3.4",
+      "to": "TASK-3.14",
+      "type": "blocks",
+      "reason": "Unit tests require schema analyzer implementation"
+    },
+    {
+      "from": "TASK-3.6",
+      "to": "TASK-3.15",
+      "type": "blocks",
+      "reason": "Unit tests require template engine implementation"
+    },
+    {
+      "from": "TASK-3.3",
+      "to": "TASK-3.16",
+      "type": "blocks",
+      "reason": "Integration tests require tool discovery implementation"
+    },
+    {
+      "from": "TASK-3.7",
+      "to": "TASK-3.17",
+      "type": "blocks",
+      "reason": "Integration tests require skill generation implementation"
+    },
+    {
+      "from": "TASK-3.10",
+      "to": "TASK-3.18",
+      "type": "blocks",
+      "reason": "E2E tests require complete orchestrator"
+    },
+    {
+      "from": "TASK-3.11",
+      "to": "TASK-3.18",
+      "type": "blocks",
+      "reason": "E2E tests require UI components"
+    },
+    {
+      "from": "TASK-3.12",
+      "to": "TASK-3.18",
+      "type": "blocks",
+      "reason": "E2E tests require interactive prompts"
+    },
+    {
+      "from": "TASK-3.2",
+      "to": "TASK-3.19",
+      "type": "blocks",
+      "reason": "Security tests require MCP lifecycle for subprocess testing"
+    },
+    {
+      "from": "TASK-3.3",
+      "to": "TASK-3.19",
+      "type": "blocks",
+      "reason": "Security tests require tool discovery for response validation"
+    },
+    {
+      "from": "TASK-3.5",
+      "to": "TASK-3.19",
+      "type": "blocks",
+      "reason": "Security tests require name sanitization for path traversal testing"
+    },
+    {
+      "from": "TASK-3.20",
+      "to": "TASK-3.21",
+      "type": "blocks",
+      "reason": "Dependencies installation requires TypeScript configuration"
+    },
+    {
+      "from": "TASK-3.10",
+      "to": "TASK-3.22",
+      "type": "blocks",
+      "reason": "API documentation requires completed orchestrator"
+    },
+    {
+      "from": "TASK-3.10",
+      "to": "TASK-3.23",
+      "type": "blocks",
+      "reason": "Inline documentation requires all services completed"
+    },
+    {
+      "from": "TASK-3.10",
+      "to": "TASK-3.24",
+      "type": "blocks",
+      "reason": "Performance monitoring integrates with orchestrator"
+    },
+    {
+      "from": "TASK-3.18",
+      "to": "TASK-3.25",
+      "type": "blocks",
+      "reason": "CI/CD requires E2E tests to run"
+    },
+    {
+      "from": "TASK-3.20",
+      "to": "TASK-3.25",
+      "type": "blocks",
+      "reason": "CI/CD requires TypeScript configuration"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundation",
+      "description": "Setup infrastructure and core data models",
+      "tasks": [
+        "TASK-3.20",
+        "TASK-3.21",
+        "TASK-3.1",
+        "TASK-3.2",
+        "TASK-3.3",
+        "TASK-3.5"
+      ],
+      "estimatedDays": "2-3 days"
+    },
+    {
+      "phase": 2,
+      "name": "Core Conversion Logic",
+      "description": "Implement schema analysis, template generation, and file operations",
+      "tasks": [
+        "TASK-3.4",
+        "TASK-3.6",
+        "TASK-3.7",
+        "TASK-3.8",
+        "TASK-3.9"
+      ],
+      "estimatedDays": "3-4 days"
+    },
+    {
+      "phase": 3,
+      "name": "Orchestration & UI",
+      "description": "Build workflow orchestrator and CLI user interface",
+      "tasks": [
+        "TASK-3.10",
+        "TASK-3.11",
+        "TASK-3.12",
+        "TASK-3.13"
+      ],
+      "estimatedDays": "2-3 days"
+    },
+    {
+      "phase": 4,
+      "name": "Testing",
+      "description": "Comprehensive testing across all layers",
+      "tasks": [
+        "TASK-3.14",
+        "TASK-3.15",
+        "TASK-3.16",
+        "TASK-3.17",
+        "TASK-3.18",
+        "TASK-3.19"
+      ],
+      "estimatedDays": "3-4 days"
+    },
+    {
+      "phase": 5,
+      "name": "Documentation & CI/CD",
+      "description": "Create documentation and setup automation",
+      "tasks": [
+        "TASK-3.22",
+        "TASK-3.23",
+        "TASK-3.24",
+        "TASK-3.25"
+      ],
+      "estimatedDays": "2 days"
+    }
+  ],
+  "parallelGroups": [
+    {
+      "group": "Foundation Parallel",
+      "description": "Infrastructure and data models can be developed simultaneously",
+      "tasks": [
+        "TASK-3.20",
+        "TASK-3.21",
+        "TASK-3.1"
+      ],
+      "canStartAfter": []
+    },
+    {
+      "group": "Name Generator (Independent)",
+      "description": "Name generator can be developed in parallel with schema analyzer",
+      "tasks": [
+        "TASK-3.5"
+      ],
+      "canStartAfter": []
+    },
+    {
+      "group": "Validation & Estimation",
+      "description": "Validation and token estimation can run in parallel after file writer",
+      "tasks": [
+        "TASK-3.8",
+        "TASK-3.9"
+      ],
+      "canStartAfter": [
+        "TASK-3.7"
+      ]
+    },
+    {
+      "group": "Frontend Components",
+      "description": "User prompts and error display can be developed in parallel",
+      "tasks": [
+        "TASK-3.12",
+        "TASK-3.13"
+      ],
+      "canStartAfter": [
+        "TASK-3.11"
+      ]
+    },
+    {
+      "group": "Unit Tests",
+      "description": "Unit tests for different modules can run in parallel",
+      "tasks": [
+        "TASK-3.14",
+        "TASK-3.15"
+      ],
+      "canStartAfter": [
+        "TASK-3.4",
+        "TASK-3.6"
+      ]
+    },
+    {
+      "group": "Integration Tests",
+      "description": "Integration tests can be developed in parallel",
+      "tasks": [
+        "TASK-3.16",
+        "TASK-3.17",
+        "TASK-3.19"
+      ],
+      "canStartAfter": [
+        "TASK-3.3",
+        "TASK-3.7"
+      ]
+    },
+    {
+      "group": "Documentation Tasks",
+      "description": "All documentation tasks can run in parallel",
+      "tasks": [
+        "TASK-3.22",
+        "TASK-3.23",
+        "TASK-3.24"
+      ],
+      "canStartAfter": [
+        "TASK-3.10"
+      ]
+    }
+  ],
+  "criticalPath": [
+    "TASK-3.1",
+    "TASK-3.2",
+    "TASK-3.3",
+    "TASK-3.4",
+    "TASK-3.6",
+    "TASK-3.7",
+    "TASK-3.10",
+    "TASK-3.11",
+    "TASK-3.18"
+  ],
+  "criticalPathEffort": "47h",
+  "summary": {
+    "totalTasks": 25,
+    "byType": {
+      "backend": 10,
+      "frontend": 3,
+      "testing": 6,
+      "infrastructure": 6
+    },
+    "byPriority": {
+      "P1": 16,
+      "P2": 9
+    },
+    "totalEffortHours": 119,
+    "totalEffortDays": "15 days (1 developer) | 8-9 days (2 developers) | 7 days (3 developers)",
+    "estimatedCalendarDays": {
+      "singleDeveloper": "15 days (3 weeks)",
+      "twoDevelopers": "8-9 days (2 weeks)",
+      "threeDevelopers": "7 days (1.5 weeks)"
+    }
+  },
+  "externalDependencies": {
+    "upstream": [
+      {
+        "userStory": "US-2",
+        "title": "MCP Installer",
+        "provides": "MCP installation path and package metadata",
+        "interface": "Receives MCP path as input to conversion workflow"
+      }
+    ],
+    "downstream": [
+      {
+        "userStory": "US-4",
+        "title": "MCP Uninstaller",
+        "receives": "Generated skill file path and tool list",
+        "interface": "Provides skill location and MCP cleanup instructions"
+      }
+    ]
+  },
+  "performanceRequirements": {
+    "toolDiscovery": "< 5 seconds",
+    "schemaAnalysis": "< 1 second per tool",
+    "skillGeneration": "< 10 seconds total",
+    "validation": "< 3 seconds per tool",
+    "overallConversion": "< 30 seconds for typical MCP (8-10 tools)"
+  },
+  "qualityMetrics": {
+    "codeCoverage": "> 80% overall",
+    "unitTestCoverage": "> 90% for core services",
+    "featureParity": "100% (all MCP tools preserved)",
+    "tokenReduction": "60-80% vs direct MCP usage"
+  }
+}

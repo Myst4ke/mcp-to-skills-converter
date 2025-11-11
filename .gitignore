@@ -1,0 +1,3 @@
+# Functional Spec Planner
+# Keep generated specs in git, but ignore GitHub issue mappings
+specs/**/github-issues.json

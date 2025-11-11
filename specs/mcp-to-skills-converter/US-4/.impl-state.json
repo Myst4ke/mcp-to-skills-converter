@@ -1,0 +1,97 @@
+{
+  "userStory": "US-4",
+  "feature": "mcp-to-skills-converter",
+  "branch": "feature/US-4",
+  "startedAt": "2025-01-11T00:00:00Z",
+  "lastUpdated": "2025-01-11T00:00:00Z",
+  "status": "initialized",
+  "tasks": {
+    "TASK-4.1": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.2": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.3": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.4": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.5": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.6": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.7": { "status": "pending", "assignedTo": "backend-agent" },
+    "TASK-4.8": { "status": "pending", "assignedTo": "testing-agent" },
+    "TASK-4.9": { "status": "pending", "assignedTo": "testing-agent" },
+    "TASK-4.10": { "status": "pending", "assignedTo": "testing-agent" },
+    "TASK-4.11": { "status": "pending", "assignedTo": "testing-agent" },
+    "TASK-4.12": { "status": "pending", "assignedTo": "infrastructure-agent" }
+  },
+  "generatedAgents": [
+    {
+      "name": "backend-agent",
+      "category": "backend",
+      "assignedTasks": ["TASK-4.1", "TASK-4.2", "TASK-4.3", "TASK-4.4", "TASK-4.5", "TASK-4.6", "TASK-4.7"],
+      "skills": ["api-development", "configuration"]
+    },
+    {
+      "name": "testing-agent",
+      "category": "testing",
+      "assignedTasks": ["TASK-4.8", "TASK-4.9", "TASK-4.10", "TASK-4.11"],
+      "skills": ["unit-testing", "integration-testing", "e2e-testing"]
+    },
+    {
+      "name": "infrastructure-agent",
+      "category": "infrastructure",
+      "assignedTasks": ["TASK-4.12"],
+      "skills": ["documentation"]
+    }
+  ],
+  "generatedSkills": [
+    {
+      "name": "api-development",
+      "capability": "backend",
+      "path": ".claude/spec-implementer-generated/skills/api-development/SKILL.md",
+      "applicableTasks": ["TASK-4.1", "TASK-4.3", "TASK-4.4", "TASK-4.6"]
+    },
+    {
+      "name": "configuration",
+      "capability": "backend",
+      "path": ".claude/spec-implementer-generated/skills/configuration/SKILL.md",
+      "applicableTasks": ["TASK-4.2", "TASK-4.5"]
+    }
+  ],
+  "progress": {
+    "totalTasks": 12,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 12,
+    "blocked": 0,
+    "percentComplete": 0
+  },
+  "currentWave": 1,
+  "executionWaves": [
+    {
+      "wave": 1,
+      "tasks": ["TASK-4.1", "TASK-4.2", "TASK-4.3"],
+      "canRunInParallel": true,
+      "status": "pending"
+    },
+    {
+      "wave": 2,
+      "tasks": ["TASK-4.4", "TASK-4.5"],
+      "canRunInParallel": false,
+      "status": "pending"
+    },
+    {
+      "wave": 3,
+      "tasks": ["TASK-4.6"],
+      "canRunInParallel": false,
+      "status": "pending"
+    },
+    {
+      "wave": 4,
+      "tasks": ["TASK-4.7"],
+      "canRunInParallel": false,
+      "status": "pending"
+    },
+    {
+      "wave": 5,
+      "tasks": ["TASK-4.8", "TASK-4.9", "TASK-4.10", "TASK-4.11", "TASK-4.12"],
+      "canRunInParallel": true,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "userStory": "US-1",
+  "userStoryTitle": "MCP Finder",
+  "feature": "mcp-to-skills-converter",
+  "featureTitle": "MCP to Skills Converter",
+  "generatedAt": "2025-11-11T14:00:00Z",
+  "nodes": [
+    {
+      "id": "TASK-1.1",
+      "title": "Define MCPSearchResult data model",
+      "type": "backend",
+      "specialty": "database",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.2",
+      "title": "Implement fuzzy search with fuse.js",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.3",
+      "title": "Create npm registry search service",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.4",
+      "title": "Create GitHub API search service",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.5",
+      "title": "Implement local MCP scanner",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.6",
+      "title": "Create search result aggregator",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.7",
+      "title": "Implement search result caching",
+      "type": "backend",
+      "specialty": "performance",
+      "priority": "P2",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.8",
+      "title": "Create CLI interface for search",
+      "type": "backend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.9",
+      "title": "Implement user selection flow",
+      "type": "backend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.10",
+      "title": "Add input validation and sanitization",
+      "type": "backend",
+      "specialty": "security",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.11",
+      "title": "Implement error handling and fallbacks",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.12",
+      "title": "Write unit tests for fuzzy search",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.13",
+      "title": "Write integration tests for API services",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.14",
+      "title": "Write E2E tests for search workflow",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.15",
+      "title": "Write security tests for input validation",
+      "type": "testing",
+      "specialty": "security",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.16",
+      "title": "Performance testing and optimization",
+      "type": "testing",
+      "specialty": "performance",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.17",
+      "title": "Create configuration files and env setup",
+      "type": "infrastructure",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-1.18",
+      "title": "Write documentation and usage examples",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TASK-1.1",
+      "to": "TASK-1.2",
+      "type": "blocks",
+      "reason": "Fuzzy search requires data model definition"
+    },
+    {
+      "from": "TASK-1.1",
+      "to": "TASK-1.3",
+      "type": "blocks",
+      "reason": "npm service needs data model for results"
+    },
+    {
+      "from": "TASK-1.1",
+      "to": "TASK-1.4",
+      "type": "blocks",
+      "reason": "GitHub service needs data model for results"
+    },
+    {
+      "from": "TASK-1.1",
+      "to": "TASK-1.5",
+      "type": "blocks",
+      "reason": "Local scanner needs data model for results"
+    },
+    {
+      "from": "TASK-1.2",
+      "to": "TASK-1.6",
+      "type": "blocks",
+      "reason": "Aggregator uses fuzzy search for ranking"
+    },
+    {
+      "from": "TASK-1.3",
+      "to": "TASK-1.6",
+      "type": "blocks",
+      "reason": "Aggregator combines npm results"
+    },
+    {
+      "from": "TASK-1.4",
+      "to": "TASK-1.6",
+      "type": "blocks",
+      "reason": "Aggregator combines GitHub results"
+    },
+    {
+      "from": "TASK-1.5",
+      "to": "TASK-1.6",
+      "type": "blocks",
+      "reason": "Aggregator combines local results"
+    },
+    {
+      "from": "TASK-1.6",
+      "to": "TASK-1.7",
+      "type": "blocks",
+      "reason": "Cache stores aggregated results"
+    },
+    {
+      "from": "TASK-1.6",
+      "to": "TASK-1.8",
+      "type": "blocks",
+      "reason": "CLI displays aggregated results"
+    },
+    {
+      "from": "TASK-1.6",
+      "to": "TASK-1.11",
+      "type": "blocks",
+      "reason": "Error handling wraps aggregator"
+    },
+    {
+      "from": "TASK-1.8",
+      "to": "TASK-1.9",
+      "type": "blocks",
+      "reason": "Selection flow depends on CLI interface"
+    },
+    {
+      "from": "TASK-1.8",
+      "to": "TASK-1.10",
+      "type": "blocks",
+      "reason": "Input validation applies to CLI input"
+    },
+    {
+      "from": "TASK-1.2",
+      "to": "TASK-1.12",
+      "type": "blocks",
+      "reason": "Unit tests require fuzzy search implementation"
+    },
+    {
+      "from": "TASK-1.3",
+      "to": "TASK-1.13",
+      "type": "blocks",
+      "reason": "Integration tests require API services"
+    },
+    {
+      "from": "TASK-1.4",
+      "to": "TASK-1.13",
+      "type": "blocks",
+      "reason": "Integration tests require API services"
+    },
+    {
+      "from": "TASK-1.5",
+      "to": "TASK-1.13",
+      "type": "blocks",
+      "reason": "Integration tests require local scanner"
+    },
+    {
+      "from": "TASK-1.9",
+      "to": "TASK-1.14",
+      "type": "blocks",
+      "reason": "E2E tests require complete workflow"
+    },
+    {
+      "from": "TASK-1.10",
+      "to": "TASK-1.15",
+      "type": "blocks",
+      "reason": "Security tests require validation implementation"
+    },
+    {
+      "from": "TASK-1.7",
+      "to": "TASK-1.16",
+      "type": "blocks",
+      "reason": "Performance tests require caching implementation"
+    },
+    {
+      "from": "TASK-1.9",
+      "to": "TASK-1.18",
+      "type": "blocks",
+      "reason": "Documentation requires complete workflow"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundation",
+      "description": "Core data structures and API services",
+      "tasks": ["TASK-1.1", "TASK-1.17", "TASK-1.2", "TASK-1.3", "TASK-1.4", "TASK-1.5"],
+      "effortHours": 26,
+      "parallelizable": true,
+      "notes": "Tasks 1.3, 1.4, 1.5 can run in parallel after 1.1 and 1.2"
+    },
+    {
+      "phase": 2,
+      "name": "Core Integration",
+      "description": "Aggregation, caching, and CLI interface",
+      "tasks": ["TASK-1.6", "TASK-1.7", "TASK-1.8", "TASK-1.11"],
+      "effortHours": 14,
+      "parallelizable": false,
+      "notes": "Sequential execution required"
+    },
+    {
+      "phase": 3,
+      "name": "User Interaction",
+      "description": "Selection flow, validation, and documentation",
+      "tasks": ["TASK-1.9", "TASK-1.10", "TASK-1.18"],
+      "effortHours": 10,
+      "parallelizable": true,
+      "notes": "Documentation can run in parallel with validation"
+    },
+    {
+      "phase": 4,
+      "name": "Testing & Quality Assurance",
+      "description": "Comprehensive testing suite",
+      "tasks": ["TASK-1.12", "TASK-1.13", "TASK-1.14", "TASK-1.15", "TASK-1.16"],
+      "effortHours": 20,
+      "parallelizable": true,
+      "notes": "All tests can run in parallel after implementation complete"
+    }
+  ],
+  "parallelGroups": [
+    {
+      "group": "API Services",
+      "description": "Independent API integration services",
+      "tasks": ["TASK-1.3", "TASK-1.4", "TASK-1.5"],
+      "canStartAfter": ["TASK-1.1"],
+      "effortHours": 14
+    },
+    {
+      "group": "Testing Suite",
+      "description": "All testing tasks can run in parallel",
+      "tasks": ["TASK-1.12", "TASK-1.13", "TASK-1.15"],
+      "canStartAfter": ["TASK-1.10"],
+      "effortHours": 10
+    }
+  ],
+  "criticalPath": [
+    "TASK-1.1",
+    "TASK-1.2",
+    "TASK-1.6",
+    "TASK-1.8",
+    "TASK-1.9",
+    "TASK-1.14"
+  ],
+  "summary": {
+    "totalTasks": 18,
+    "byType": {
+      "backend": 11,
+      "testing": 5,
+      "infrastructure": 2
+    },
+    "byPriority": {
+      "P1": 15,
+      "P2": 3
+    },
+    "bySpecialty": {
+      "database": 1,
+      "api": 6,
+      "component": 2,
+      "security": 1,
+      "performance": 2,
+      "unit": 1,
+      "integration": 1,
+      "e2e": 1,
+      "config": 1,
+      "documentation": 1
+    },
+    "totalEffortHours": 70,
+    "totalEffortDays": "9-10 days",
+    "withParallelization": "5-6 days (2 developers)"
+  },
+  "risks": [
+    {
+      "risk": "API Rate Limiting",
+      "impact": "medium",
+      "probability": "medium",
+      "mitigation": "Implement caching, exponential backoff, optional authentication",
+      "affectedTasks": ["TASK-1.3", "TASK-1.4"]
+    },
+    {
+      "risk": "Network Dependency",
+      "impact": "medium",
+      "probability": "low",
+      "mitigation": "Graceful fallback to local search, offline mode messaging",
+      "affectedTasks": ["TASK-1.3", "TASK-1.4", "TASK-1.11"]
+    },
+    {
+      "risk": "Fuzzy Search Accuracy",
+      "impact": "low",
+      "probability": "medium",
+      "mitigation": "Tune fuse.js threshold, allow manual browsing",
+      "affectedTasks": ["TASK-1.2"]
+    }
+  ],
+  "version": "1.0"
+}

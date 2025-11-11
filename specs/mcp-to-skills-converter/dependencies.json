@@ -1,0 +1,67 @@
+{
+  "feature": "mcp-to-skills-converter",
+  "featureTitle": "MCP to Skills Converter",
+  "generated": "2025-11-11T13:40:00Z",
+  "nodes": [
+    {
+      "id": "US-1",
+      "type": "user-story",
+      "title": "MCP Finder",
+      "priority": "P1",
+      "storyPoints": 5,
+      "status": "ready-for-dev"
+    },
+    {
+      "id": "US-2",
+      "type": "user-story",
+      "title": "MCP Installer",
+      "priority": "P1",
+      "storyPoints": 5,
+      "status": "ready-for-dev"
+    },
+    {
+      "id": "US-3",
+      "type": "user-story",
+      "title": "MCP Translator",
+      "priority": "P1",
+      "storyPoints": 8,
+      "status": "ready-for-dev"
+    },
+    {
+      "id": "US-4",
+      "type": "user-story",
+      "title": "MCP Uninstaller",
+      "priority": "P1",
+      "storyPoints": 3,
+      "status": "ready-for-dev"
+    }
+  ],
+  "edges": [
+    {
+      "from": "US-1",
+      "to": "US-2",
+      "type": "blocks",
+      "description": "MCP Installer requires selected MCP information from Finder"
+    },
+    {
+      "from": "US-2",
+      "to": "US-3",
+      "type": "blocks",
+      "description": "MCP Translator requires installed MCP to inspect tools"
+    },
+    {
+      "from": "US-3",
+      "to": "US-4",
+      "type": "blocks",
+      "description": "MCP Uninstaller requires generated skills before removing MCP"
+    }
+  ],
+  "criticalPath": ["US-1", "US-2", "US-3", "US-4"],
+  "parallelizable": [],
+  "notes": [
+    "All User Stories must be implemented in strict sequential order",
+    "No parallel development possible due to dependencies",
+    "Total estimated effort: 21 story points",
+    "Expected timeline: 4-6 weeks for complete feature"
+  ]
+}

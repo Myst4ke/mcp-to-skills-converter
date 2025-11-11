@@ -1,0 +1,152 @@
+{
+  "userStory": "US-2",
+  "userStoryTitle": "MCP Installer",
+  "feature": "mcp-to-skills-converter",
+  "featureTitle": "MCP to Skills Converter",
+  "branch": "feature/US-2",
+  "startedAt": "2025-11-11T17:00:00Z",
+  "lastUpdated": "2025-11-11T17:00:00Z",
+  "status": "initialized",
+  "tasks": {
+    "TASK-2.1": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 19},
+    "TASK-2.2": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 20},
+    "TASK-2.3": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 21},
+    "TASK-2.4": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 22},
+    "TASK-2.5": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 23},
+    "TASK-2.6": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 24},
+    "TASK-2.7": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 25},
+    "TASK-2.8": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 26},
+    "TASK-2.9": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 27},
+    "TASK-2.10": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 28},
+    "TASK-2.11": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 29},
+    "TASK-2.12": {"status": "pending", "assignedAgent": "backend-agent", "githubIssue": 31},
+    "TASK-2.13": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 33},
+    "TASK-2.14": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 34},
+    "TASK-2.15": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 36},
+    "TASK-2.16": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 39},
+    "TASK-2.17": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 40},
+    "TASK-2.18": {"status": "pending", "assignedAgent": "frontend-agent", "githubIssue": 41},
+    "TASK-2.19": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 43},
+    "TASK-2.20": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 44},
+    "TASK-2.21": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 46},
+    "TASK-2.22": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 48},
+    "TASK-2.23": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 56},
+    "TASK-2.24": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 57},
+    "TASK-2.25": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 58},
+    "TASK-2.26": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 59},
+    "TASK-2.27": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 62},
+    "TASK-2.28": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 63},
+    "TASK-2.29": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 64},
+    "TASK-2.30": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 65},
+    "TASK-2.31": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 69},
+    "TASK-2.32": {"status": "pending", "assignedAgent": "testing-agent", "githubIssue": 70},
+    "TASK-2.33": {"status": "pending", "assignedAgent": "infrastructure-agent", "githubIssue": 74},
+    "TASK-2.34": {"status": "pending", "assignedAgent": "infrastructure-agent", "githubIssue": 76},
+    "TASK-2.35": {"status": "pending", "assignedAgent": "infrastructure-agent", "githubIssue": 78}
+  },
+  "generatedAgents": [
+    {
+      "name": "backend-agent",
+      "category": "backend",
+      "path": ".claude/spec-implementer-generated/agents/backend-agent.md",
+      "assignedTasks": ["TASK-2.1", "TASK-2.2", "TASK-2.3", "TASK-2.4", "TASK-2.5", "TASK-2.6", "TASK-2.7", "TASK-2.8", "TASK-2.9", "TASK-2.10", "TASK-2.11", "TASK-2.12"],
+      "technologies": ["TypeScript", "Node.js", "axios", "tar", "rimraf"],
+      "skills": ["api-development", "configuration", "security-implementation"]
+    },
+    {
+      "name": "frontend-agent",
+      "category": "frontend",
+      "path": ".claude/spec-implementer-generated/agents/frontend-agent.md",
+      "assignedTasks": ["TASK-2.13", "TASK-2.14", "TASK-2.15", "TASK-2.16", "TASK-2.17", "TASK-2.18"],
+      "technologies": ["TypeScript", "chalk", "ora", "inquirer"],
+      "skills": ["component-development"]
+    },
+    {
+      "name": "testing-agent",
+      "category": "testing",
+      "path": ".claude/spec-implementer-generated/agents/testing-agent.md",
+      "assignedTasks": ["TASK-2.19", "TASK-2.20", "TASK-2.21", "TASK-2.22", "TASK-2.23", "TASK-2.24", "TASK-2.25", "TASK-2.26", "TASK-2.27", "TASK-2.28", "TASK-2.29", "TASK-2.30", "TASK-2.31", "TASK-2.32"],
+      "technologies": ["Jest", "nock", "mock-fs"],
+      "skills": ["unit-testing", "integration-testing", "e2e-testing"]
+    },
+    {
+      "name": "infrastructure-agent",
+      "category": "infrastructure",
+      "path": ".claude/spec-implementer-generated/agents/infrastructure-agent.md",
+      "assignedTasks": ["TASK-2.33", "TASK-2.34", "TASK-2.35"],
+      "technologies": ["Markdown", "Performance Monitoring"],
+      "skills": ["documentation", "configuration"]
+    }
+  ],
+  "generatedSkills": [
+    "api-development",
+    "configuration",
+    "security-implementation",
+    "component-development",
+    "unit-testing",
+    "integration-testing",
+    "e2e-testing",
+    "documentation"
+  ],
+  "progress": {
+    "totalTasks": 35,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 35,
+    "blocked": 0,
+    "percentComplete": 0
+  },
+  "currentWave": 1,
+  "executionWaves": [
+    {
+      "wave": 1,
+      "tasks": ["TASK-2.1"],
+      "description": "Foundation - Installation state interface",
+      "parallelizable": false
+    },
+    {
+      "wave": 2,
+      "tasks": ["TASK-2.2", "TASK-2.4", "TASK-2.6", "TASK-2.10", "TASK-2.13"],
+      "description": "Parallel foundation services after TASK-2.1",
+      "parallelizable": true,
+      "blockedBy": ["TASK-2.1"]
+    },
+    {
+      "wave": 3,
+      "tasks": ["TASK-2.3", "TASK-2.5", "TASK-2.7", "TASK-2.14", "TASK-2.15", "TASK-2.16", "TASK-2.17"],
+      "description": "Secondary services and UI components",
+      "parallelizable": true,
+      "blockedBy": ["TASK-2.2", "TASK-2.4", "TASK-2.6", "TASK-2.13"]
+    },
+    {
+      "wave": 4,
+      "tasks": ["TASK-2.8", "TASK-2.9", "TASK-2.11", "TASK-2.18"],
+      "description": "Config operations, verification, error handling",
+      "parallelizable": true,
+      "blockedBy": ["TASK-2.3", "TASK-2.5", "TASK-2.7", "TASK-2.17"]
+    },
+    {
+      "wave": 5,
+      "tasks": ["TASK-2.12"],
+      "description": "Installation orchestrator",
+      "parallelizable": false,
+      "blockedBy": ["TASK-2.2", "TASK-2.4", "TASK-2.6", "TASK-2.9", "TASK-2.10"]
+    },
+    {
+      "wave": 6,
+      "tasks": ["TASK-2.19", "TASK-2.20", "TASK-2.21", "TASK-2.22", "TASK-2.23", "TASK-2.24", "TASK-2.28", "TASK-2.29", "TASK-2.33", "TASK-2.34"],
+      "description": "Unit tests, integration tests, documentation",
+      "parallelizable": true,
+      "blockedBy": ["TASK-2.2", "TASK-2.3", "TASK-2.4", "TASK-2.6", "TASK-2.7", "TASK-2.9", "TASK-2.10", "TASK-2.11"]
+    },
+    {
+      "wave": 7,
+      "tasks": ["TASK-2.25", "TASK-2.26", "TASK-2.27", "TASK-2.30", "TASK-2.31", "TASK-2.32", "TASK-2.35"],
+      "description": "Integration and E2E tests, performance monitoring",
+      "parallelizable": true,
+      "blockedBy": ["TASK-2.12"]
+    }
+  ],
+  "commits": [],
+  "errorReports": []
+}

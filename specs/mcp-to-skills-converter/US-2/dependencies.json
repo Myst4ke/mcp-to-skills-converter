@@ -1,0 +1,696 @@
+{
+  "userStory": "US-2",
+  "title": "MCP Installer",
+  "feature": "mcp-to-skills-converter",
+  "priority": "P1",
+  "generatedAt": "2025-01-11",
+  "nodes": [
+    {
+      "id": "TASK-2.1",
+      "title": "Create installation state interface",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.2",
+      "title": "Implement download handler with retry",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.3",
+      "title": "Implement package extraction",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.4",
+      "title": "Create dependency resolver",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.5",
+      "title": "Implement package manager executor",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.6",
+      "title": "Create MCP configuration generator",
+      "type": "backend",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.7",
+      "title": "Implement Claude Code config updater",
+      "type": "backend",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.8",
+      "title": "Create atomic config file operations",
+      "type": "backend",
+      "specialty": "config",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.9",
+      "title": "Implement MCP verification service",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.10",
+      "title": "Create rollback mechanism",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.11",
+      "title": "Implement comprehensive error handler",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.12",
+      "title": "Create installation orchestrator",
+      "type": "backend",
+      "specialty": "api",
+      "priority": "P1",
+      "effort": "8h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.13",
+      "title": "Create installation progress component",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.14",
+      "title": "Implement step indicator UI",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.15",
+      "title": "Create error message display",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.16",
+      "title": "Implement user confirmation dialogs",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.17",
+      "title": "Create installation state manager",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.18",
+      "title": "Implement real-time progress updates",
+      "type": "frontend",
+      "specialty": "component",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.19",
+      "title": "Unit test download handler",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.20",
+      "title": "Unit test package extraction",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.21",
+      "title": "Unit test dependency resolver",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.22",
+      "title": "Unit test config generator",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.23",
+      "title": "Unit test rollback mechanism",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.24",
+      "title": "Unit test error handler",
+      "type": "testing",
+      "specialty": "unit",
+      "priority": "P1",
+      "effort": "2h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.25",
+      "title": "Integration test full install flow",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "5h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.26",
+      "title": "Integration test existing MCP scenario",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.27",
+      "title": "Integration test failure recovery",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.28",
+      "title": "Integration test config updates",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.29",
+      "title": "Integration test verification service",
+      "type": "testing",
+      "specialty": "integration",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.30",
+      "title": "E2E test full workflow US-1 to US-3",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P1",
+      "effort": "6h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.31",
+      "title": "E2E test installation cancellation",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P1",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.32",
+      "title": "E2E test network interruption",
+      "type": "testing",
+      "specialty": "e2e",
+      "priority": "P1",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.33",
+      "title": "Document installation process",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.34",
+      "title": "Create troubleshooting guide",
+      "type": "infrastructure",
+      "specialty": "documentation",
+      "priority": "P2",
+      "effort": "3h",
+      "status": "todo"
+    },
+    {
+      "id": "TASK-2.35",
+      "title": "Add installation performance monitoring",
+      "type": "infrastructure",
+      "specialty": "performance",
+      "priority": "P2",
+      "effort": "4h",
+      "status": "todo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.2",
+      "type": "blocks",
+      "reason": "State interface needed for download progress tracking"
+    },
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.4",
+      "type": "blocks",
+      "reason": "State interface needed for dependency resolution state"
+    },
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.6",
+      "type": "blocks",
+      "reason": "State interface needed for config generation"
+    },
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.10",
+      "type": "blocks",
+      "reason": "State interface needed for rollback tracking"
+    },
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.13",
+      "type": "blocks",
+      "reason": "State interface needed for UI progress component"
+    },
+    {
+      "from": "TASK-2.1",
+      "to": "TASK-2.17",
+      "type": "blocks",
+      "reason": "State interface needed for state manager"
+    },
+    {
+      "from": "TASK-2.2",
+      "to": "TASK-2.3",
+      "type": "blocks",
+      "reason": "Package must be downloaded before extraction"
+    },
+    {
+      "from": "TASK-2.4",
+      "to": "TASK-2.5",
+      "type": "blocks",
+      "reason": "Dependencies must be resolved before installation"
+    },
+    {
+      "from": "TASK-2.6",
+      "to": "TASK-2.7",
+      "type": "blocks",
+      "reason": "MCP config must be generated before updating Claude Code config"
+    },
+    {
+      "from": "TASK-2.7",
+      "to": "TASK-2.8",
+      "type": "blocks",
+      "reason": "Config updater must exist before adding atomic operations"
+    },
+    {
+      "from": "TASK-2.3",
+      "to": "TASK-2.9",
+      "type": "blocks",
+      "reason": "MCP must be extracted before verification"
+    },
+    {
+      "from": "TASK-2.5",
+      "to": "TASK-2.9",
+      "type": "blocks",
+      "reason": "Dependencies must be installed before verification"
+    },
+    {
+      "from": "TASK-2.7",
+      "to": "TASK-2.9",
+      "type": "blocks",
+      "reason": "Config must be updated before verification"
+    },
+    {
+      "from": "TASK-2.10",
+      "to": "TASK-2.11",
+      "type": "blocks",
+      "reason": "Rollback must exist before error handler can trigger it"
+    },
+    {
+      "from": "TASK-2.2",
+      "to": "TASK-2.12",
+      "type": "blocks",
+      "reason": "Download handler needed by orchestrator"
+    },
+    {
+      "from": "TASK-2.4",
+      "to": "TASK-2.12",
+      "type": "blocks",
+      "reason": "Dependency resolver needed by orchestrator"
+    },
+    {
+      "from": "TASK-2.6",
+      "to": "TASK-2.12",
+      "type": "blocks",
+      "reason": "Config generator needed by orchestrator"
+    },
+    {
+      "from": "TASK-2.9",
+      "to": "TASK-2.12",
+      "type": "blocks",
+      "reason": "Verification service needed by orchestrator"
+    },
+    {
+      "from": "TASK-2.10",
+      "to": "TASK-2.12",
+      "type": "blocks",
+      "reason": "Rollback mechanism needed by orchestrator"
+    },
+    {
+      "from": "TASK-2.13",
+      "to": "TASK-2.14",
+      "type": "blocks",
+      "reason": "Progress component needed for step indicator"
+    },
+    {
+      "from": "TASK-2.13",
+      "to": "TASK-2.15",
+      "type": "blocks",
+      "reason": "Progress component needed for error display"
+    },
+    {
+      "from": "TASK-2.13",
+      "to": "TASK-2.16",
+      "type": "blocks",
+      "reason": "Progress component needed for dialogs"
+    },
+    {
+      "from": "TASK-2.13",
+      "to": "TASK-2.17",
+      "type": "blocks",
+      "reason": "Progress component needed for state manager"
+    },
+    {
+      "from": "TASK-2.17",
+      "to": "TASK-2.18",
+      "type": "blocks",
+      "reason": "State manager needed for real-time updates"
+    },
+    {
+      "from": "TASK-2.2",
+      "to": "TASK-2.19",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.3",
+      "to": "TASK-2.20",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.4",
+      "to": "TASK-2.21",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.6",
+      "to": "TASK-2.22",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.10",
+      "to": "TASK-2.23",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.11",
+      "to": "TASK-2.24",
+      "type": "blocks",
+      "reason": "Implementation must exist before testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.25",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before integration testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.26",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before integration testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.27",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before integration testing"
+    },
+    {
+      "from": "TASK-2.7",
+      "to": "TASK-2.28",
+      "type": "blocks",
+      "reason": "Config updater must exist before testing"
+    },
+    {
+      "from": "TASK-2.9",
+      "to": "TASK-2.29",
+      "type": "blocks",
+      "reason": "Verification service must exist before testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.30",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before E2E testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.31",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before E2E testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.32",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before E2E testing"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.33",
+      "type": "blocks",
+      "reason": "Implementation must be complete before documentation"
+    },
+    {
+      "from": "TASK-2.11",
+      "to": "TASK-2.34",
+      "type": "blocks",
+      "reason": "Error handler must exist to document troubleshooting"
+    },
+    {
+      "from": "TASK-2.12",
+      "to": "TASK-2.35",
+      "type": "blocks",
+      "reason": "Orchestrator must exist before adding monitoring"
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundation",
+      "tasks": ["TASK-2.1", "TASK-2.2", "TASK-2.4", "TASK-2.6", "TASK-2.10"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 2,
+      "name": "Core Services",
+      "tasks": ["TASK-2.3", "TASK-2.5", "TASK-2.7", "TASK-2.8", "TASK-2.9", "TASK-2.11"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 3,
+      "name": "Orchestration",
+      "tasks": ["TASK-2.12"],
+      "estimatedDays": 1
+    },
+    {
+      "phase": 4,
+      "name": "UI Development",
+      "tasks": ["TASK-2.13", "TASK-2.14", "TASK-2.15", "TASK-2.16", "TASK-2.17", "TASK-2.18"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 5,
+      "name": "Unit Testing",
+      "tasks": ["TASK-2.19", "TASK-2.20", "TASK-2.21", "TASK-2.22", "TASK-2.23", "TASK-2.24"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 6,
+      "name": "Integration Testing",
+      "tasks": ["TASK-2.25", "TASK-2.26", "TASK-2.27", "TASK-2.28", "TASK-2.29"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 7,
+      "name": "E2E Testing",
+      "tasks": ["TASK-2.30", "TASK-2.31", "TASK-2.32"],
+      "estimatedDays": 2
+    },
+    {
+      "phase": 8,
+      "name": "Documentation",
+      "tasks": ["TASK-2.33", "TASK-2.34", "TASK-2.35"],
+      "estimatedDays": 1
+    }
+  ],
+  "parallelGroups": [
+    {
+      "group": "Backend Core",
+      "tasks": ["TASK-2.2", "TASK-2.4", "TASK-2.6", "TASK-2.10"],
+      "canStartAfter": ["TASK-2.1"],
+      "estimatedTime": "6h (parallel)"
+    },
+    {
+      "group": "Frontend Components",
+      "tasks": ["TASK-2.14", "TASK-2.15", "TASK-2.16"],
+      "canStartAfter": ["TASK-2.13"],
+      "estimatedTime": "4h (parallel)"
+    },
+    {
+      "group": "Unit Tests",
+      "tasks": ["TASK-2.19", "TASK-2.20", "TASK-2.21", "TASK-2.22", "TASK-2.23", "TASK-2.24"],
+      "canStartAfter": ["TASK-2.2", "TASK-2.3", "TASK-2.4", "TASK-2.6", "TASK-2.10", "TASK-2.11"],
+      "estimatedTime": "3h (parallel)"
+    },
+    {
+      "group": "Integration Tests",
+      "tasks": ["TASK-2.25", "TASK-2.26", "TASK-2.27"],
+      "canStartAfter": ["TASK-2.12"],
+      "estimatedTime": "5h (parallel)"
+    },
+    {
+      "group": "Integration Tests Config",
+      "tasks": ["TASK-2.28", "TASK-2.29"],
+      "canStartAfter": ["TASK-2.7", "TASK-2.9"],
+      "estimatedTime": "4h (parallel)"
+    },
+    {
+      "group": "E2E Tests",
+      "tasks": ["TASK-2.30", "TASK-2.31", "TASK-2.32"],
+      "canStartAfter": ["TASK-2.12"],
+      "estimatedTime": "6h (parallel)"
+    }
+  ],
+  "criticalPath": [
+    "TASK-2.1",
+    "TASK-2.2",
+    "TASK-2.3",
+    "TASK-2.9",
+    "TASK-2.12",
+    "TASK-2.25"
+  ],
+  "criticalPathDuration": "31h",
+  "summary": {
+    "totalTasks": 35,
+    "byType": {
+      "backend": 12,
+      "frontend": 6,
+      "testing": 12,
+      "infrastructure": 5
+    },
+    "bySpecialty": {
+      "api": 9,
+      "config": 3,
+      "component": 6,
+      "unit": 6,
+      "integration": 5,
+      "e2e": 3,
+      "documentation": 2,
+      "performance": 1
+    },
+    "byPriority": {
+      "P1": 30,
+      "P2": 5
+    },
+    "totalEffortHours": 154,
+    "totalEffortDays": "19-20 days (1 developer)",
+    "parallelDays": "12-14 days (2 developers)",
+    "optimalDays": "9-10 days (3 developers)"
+  }
+}
