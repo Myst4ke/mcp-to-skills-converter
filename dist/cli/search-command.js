@@ -1,0 +1,228 @@
+/**
+ * CLI Search Command
+ *
+ * Provides command-line interface for MCP search functionality.
+ * Accepts user queries, displays search results in a formatted list,
+ * shows loading indicators during search, and handles errors gracefully.
+ *
+ * @module search-command
+ */
+import ora from 'ora';
+import { findMCPs } from '../services/mcp-finder.js';
+import { formatSearchHeader, formatSearchResults, formatEmptyResults, formatSearchError, formatSeparator, } from '../utils/cli-formatter.js';
+/**
+ * Execute MCP search command
+ *
+ * This is the main entry point for the CLI search functionality.
+ * It orchestrates the search process, displays progress indicators,
+ * formats results, and handles errors.
+ *
+ * @param query - Search query string
+ * @param options - Command options
+ * @returns Promise resolving to search results
+ *
+ * @example
+ * ```typescript
+ * // Basic search
+ * const results = await searchCommand('filesystem');
+ *
+ * // Search with options
+ * const results = await searchCommand('github', {
+ *   verbose: true,
+ *   maxResults: 10,
+ *   showScores: true
+ * });
+ *
+ * // Search with custom sources
+ * const localOnly = await searchCommand('slack', {
+ *   includeGitHub: false,
+ *   includeNpm: false,
+ *   includeLocal: true
+ * });
+ * ```
+ */
+export async function searchCommand(query, options = {}) {
+    const { verbose = false, noColor = false, maxResults = 5, githubToken, includeGitHub = true, includeNpm = true, includeLocal = true, showScores = false, } = options;
+    // Determine if we should use color (enabled by default unless explicitly disabled)
+    const useColor = !noColor;
+    // Validate query
+    if (!query || query.trim().length === 0) {
+        const errorMessage = formatSearchError(new Error('Search query cannot be empty'), useColor);
+        console.error(errorMessage);
+        throw new Error('Search query cannot be empty');
+    }
+    // Configure MCP finder
+    const finderConfig = {
+        maxResults,
+        verbose,
+        githubToken,
+        includeGitHub,
+        includeNpm,
+        includeLocal,
+    };
+    // Create spinner for progress indication
+    let spinner;
+    if (!verbose) {
+        spinner = ora({
+            text: `Searching for MCPs matching "${query}"...`,
+            color: 'cyan',
+        }).start();
+    }
+    try {
+        // Execute search
+        const results = await findMCPs(query, finderConfig);
+        // Stop spinner on success
+        if (spinner) {
+            spinner.succeed(`Search completed`);
+        }
+        // Display results
+        displayResults(query, results, {
+            color: useColor,
+            showScores,
+            maxResults,
+        });
+        return results;
+    }
+    catch (error) {
+        // Stop spinner on error
+        if (spinner) {
+            spinner.fail('Search failed');
+        }
+        // Format and display error
+        const errorMessage = formatSearchError(error instanceof Error ? error : new Error(String(error)), useColor);
+        console.error('\n' + errorMessage);
+        throw error;
+    }
+}
+/**
+ * Display search results in formatted output
+ *
+ * @param query - Original search query
+ * @param results - Search results to display
+ * @param options - Display options
+ */
+function displayResults(query, results, options) {
+    const { color, showScores, maxResults } = options;
+    console.log(''); // Empty line for spacing
+    // Display header
+    const header = formatSearchHeader(query, results.length, color);
+    console.log(header);
+    console.log(formatSeparator(80, '-', color));
+    console.log(''); // Empty line for spacing
+    // Display results or empty message
+    if (results.length === 0) {
+        const emptyMessage = formatEmptyResults(query, color);
+        console.log(emptyMessage);
+    }
+    else {
+        // Format options for results
+        const formatOptions = {
+            color,
+            showInstalled: true,
+            showVersion: true,
+            showSource: true,
+            showScore: showScores,
+            maxDescriptionLength: 80,
+        };
+        const formattedResults = formatSearchResults(results, formatOptions);
+        console.log(formattedResults);
+        console.log(''); // Empty line for spacing
+        // Show truncation notice if more results available
+        if (results.length === maxResults) {
+            console.log(formatSeparator(80, '-', color));
+            const notice = `Showing top ${maxResults} results. Use --max-results to see more.`;
+            console.log(color ? '💡 ' + notice : notice);
+            console.log(''); // Empty line for spacing
+        }
+    }
+}
+/**
+ * Parse command-line arguments and execute search
+ *
+ * This function is designed to be called from a CLI entry point.
+ * It parses arguments and executes the search command.
+ *
+ * @param args - Command-line arguments (excluding node and script name)
+ * @returns Promise resolving when search is complete
+ *
+ * @example
+ * ```typescript
+ * // From CLI: node search.js filesystem --verbose --max-results=10
+ * await runSearchFromCLI(['filesystem', '--verbose', '--max-results=10']);
+ * ```
+ */
+export async function runSearchFromCLI(args) {
+    // Parse arguments
+    const options = {};
+    let query = '';
+    for (let i = 0; i < args.length; i++) {
+        const arg = args[i];
+        if (arg.startsWith('--')) {
+            // Parse option flags
+            const flagName = arg.substring(2);
+            if (flagName === 'verbose') {
+                options.verbose = true;
+            }
+            else if (flagName === 'no-color') {
+                options.noColor = true;
+            }
+            else if (flagName === 'show-scores') {
+                options.showScores = true;
+            }
+            else if (flagName === 'no-github') {
+                options.includeGitHub = false;
+            }
+            else if (flagName === 'no-npm') {
+                options.includeNpm = false;
+            }
+            else if (flagName === 'no-local') {
+                options.includeLocal = false;
+            }
+            else if (flagName.startsWith('max-results=')) {
+                const value = parseInt(flagName.split('=')[1], 10);
+                if (!isNaN(value) && value > 0) {
+                    options.maxResults = value;
+                }
+            }
+            else if (flagName.startsWith('github-token=')) {
+                options.githubToken = flagName.split('=')[1];
+            }
+        }
+        else if (!query) {
+            // First non-flag argument is the query
+            query = arg;
+        }
+    }
+    // Validate query
+    if (!query) {
+        console.error('Error: Search query is required\n');
+        console.log('Usage: mcp-search <query> [options]\n');
+        console.log('Options:');
+        console.log('  --verbose              Enable verbose output');
+        console.log('  --no-color             Disable colored output');
+        console.log('  --show-scores          Show similarity scores');
+        console.log('  --max-results=N        Maximum number of results (default: 5)');
+        console.log('  --github-token=TOKEN   GitHub API token for authentication');
+        console.log('  --no-github            Disable GitHub search');
+        console.log('  --no-npm               Disable npm search');
+        console.log('  --no-local             Disable local scan');
+        console.log('\nExamples:');
+        console.log('  mcp-search filesystem');
+        console.log('  mcp-search github --verbose --max-results=10');
+        console.log('  mcp-search slack --no-github --no-npm');
+        process.exit(1);
+    }
+    try {
+        await searchCommand(query, options);
+        process.exit(0);
+    }
+    catch (error) {
+        // Error already logged by searchCommand
+        process.exit(1);
+    }
+}
+/**
+ * Default export
+ */
+export default searchCommand;
+//# sourceMappingURL=search-command.js.map
