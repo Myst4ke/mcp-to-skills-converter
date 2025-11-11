@@ -19,6 +19,11 @@ import {
   formatSeparator,
   FormatOptions,
 } from '../utils/cli-formatter.js';
+import {
+  promptForSelection,
+  SelectionResult,
+  SelectionPromptOptions,
+} from './selection-prompt.js';
 
 /**
  * Options for the search command
@@ -40,6 +45,12 @@ export interface SearchCommandOptions {
   includeLocal?: boolean;
   /** Show similarity scores */
   showScores?: boolean;
+  /** Enable interactive selection prompt (default: false) */
+  interactive?: boolean;
+  /** Require confirmation before returning selection (default: true) */
+  requireConfirmation?: boolean;
+  /** Allow cancellation in selection (default: true) */
+  allowCancel?: boolean;
 }
 
 /**
@@ -152,6 +163,72 @@ export async function searchCommand(
 
     throw error;
   }
+}
+
+/**
+ * Execute MCP search with interactive selection
+ *
+ * This function combines search and selection into a single workflow.
+ * It performs the search, displays results, and prompts the user to
+ * select an MCP or cancel.
+ *
+ * @param query - Search query string
+ * @param options - Command options
+ * @returns Promise resolving to selection result
+ *
+ * @example
+ * ```typescript
+ * // Search with interactive selection
+ * const { selected, cancelled } = await searchAndSelect('filesystem');
+ *
+ * if (cancelled) {
+ *   console.log('Search cancelled');
+ *   return;
+ * }
+ *
+ * console.log(`Installing ${selected.name}...`);
+ * ```
+ */
+export async function searchAndSelect(
+  query: string,
+  options: SearchCommandOptions = {}
+): Promise<SelectionResult> {
+  // Execute search
+  const results = await searchCommand(query, {
+    ...options,
+    interactive: false, // Don't trigger selection within searchCommand
+  });
+
+  // Handle empty results
+  if (results.length === 0) {
+    return {
+      selected: null,
+      cancelled: true,
+      selectedIndex: -1,
+    };
+  }
+
+  // Prepare selection options
+  const selectionOptions: SelectionPromptOptions = {
+    color: !options.noColor,
+    requireConfirmation: options.requireConfirmation ?? true,
+    allowCancel: options.allowCancel ?? true,
+  };
+
+  // Prompt for selection
+  console.log(''); // Empty line for spacing
+  const result = await promptForSelection(results, selectionOptions);
+
+  // Handle cancellation
+  if (result.cancelled) {
+    console.log(
+      options.noColor
+        ? '\nSearch cancelled by user'
+        : '\n' + require('chalk').default.yellow('Search cancelled by user')
+    );
+  }
+
+  return result;
 }
 
 /**
