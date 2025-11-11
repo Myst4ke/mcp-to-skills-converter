@@ -23,6 +23,7 @@ import {
   defaultErrorLogger,
   RetryConfig,
 } from '../utils/error-handler.js';
+import { Cache, CacheConfig, getGlobalCache } from './cache.js';
 
 /**
  * Configuration for MCP Finder
@@ -52,6 +53,10 @@ export interface MCPFinderConfig {
   retry?: RetryConfig;
   /** Fallback to local search if online sources fail (default: true) */
   fallbackToLocal?: boolean;
+  /** Cache configuration */
+  cache?: CacheConfig;
+  /** Enable caching (default: true) */
+  enableCache?: boolean;
 }
 
 /**
@@ -256,6 +261,8 @@ export async function findMCPs(
     errorLogger = defaultErrorLogger,
     retry: retryConfig,
     fallbackToLocal = true,
+    cache: cacheConfig,
+    enableCache = true,
   } = config;
 
   // Validate query
@@ -264,6 +271,27 @@ export async function findMCPs(
   }
 
   const trimmedQuery = query.trim();
+
+  // Initialize cache
+  const cache = enableCache ? getGlobalCache(cacheConfig) : null;
+  const cacheKey = cache ? Cache.generateKey(trimmedQuery) : '';
+
+  // Check cache first
+  if (cache && enableCache) {
+    const cachedResults = cache.get(cacheKey);
+    if (cachedResults) {
+      if (verbose) {
+        logger(`\n💾 Cache hit! Returning cached results for "${trimmedQuery}"`);
+        const stats = cache.getStats();
+        logger(`   Cache stats: ${stats.hits} hits, ${stats.misses} misses (${stats.hitRate}% hit rate)`);
+      }
+      return cachedResults;
+    }
+
+    if (verbose) {
+      logger(`\n💾 Cache miss for "${trimmedQuery}"`);
+    }
+  }
 
   if (verbose) {
     logger(`\n🔍 Searching for MCPs matching: "${trimmedQuery}"`);
@@ -402,6 +430,11 @@ export async function findMCPs(
             logger(`✓ Found ${fuzzyResults.length} results locally`);
           }
 
+          // Store in cache before returning
+          if (cache && enableCache) {
+            cache.set(cacheKey, fuzzyResults);
+          }
+
           return fuzzyResults;
         }
       } catch (fallbackError) {
@@ -454,6 +487,15 @@ export async function findMCPs(
 
   if (verbose) {
     logger(''); // Empty line for spacing
+  }
+
+  // Store results in cache
+  if (cache && enableCache) {
+    cache.set(cacheKey, fuzzyResults);
+    if (verbose) {
+      const stats = cache.getStats();
+      logger(`💾 Cached results (cache size: ${stats.size}/${cache.size ? cache.size() : 'unlimited'})`);
+    }
   }
 
   return fuzzyResults;
