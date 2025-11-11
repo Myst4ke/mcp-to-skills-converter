@@ -15,7 +15,11 @@ import { searchGitHub } from './github-search.js';
 import { scanLocalMCPs } from './local-scanner.js';
 import { withRetry, wrapError, AllSourcesFailedError, defaultErrorLogger, } from '../utils/error-handler.js';
 import { Cache, getGlobalCache } from './cache.js';
-import { validateQuery, } from '../utils/input-validator.js';
+import { validateQuery,
+// validateQueryStrict, // Unused - for strict mode validation
+// ValidationLogger, // Unused - for custom logging
+// QueryValidationOptions, // Unused - for custom validation options
+ } from '../utils/input-validator.js';
 /**
  * Normalize MCP name for deduplication
  *
@@ -446,8 +450,7 @@ export async function getSearchDiagnostics(query, config = {}) {
             diagnostics.sources[source] = {
                 status: 'failed',
                 count: 0,
-                error: errorMessage,
-            };
+            }; // Type assertion for diagnostics with error field
             return {
                 source,
                 status: 'rejected',

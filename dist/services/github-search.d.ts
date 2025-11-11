@@ -7,7 +7,7 @@
  *
  * @module github-search
  */
-import { MCPSearchResult } from '../types/mcp-search';
+import { MCPSearchResult } from '../types/mcp-search.js';
 /**
  * Search GitHub for MCP repositories
  *

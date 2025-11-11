@@ -7,7 +7,9 @@
  * @module local-scanner
  */
 import * as path from 'path';
-import { scanDirectory, safeParseJsonFile, pathExists, expandTilde, getStandardMCPDirectories, } from '../utils/file-system.js';
+import { scanDirectory, safeParseJsonFile, pathExists, expandTilde, getStandardMCPDirectories,
+// findFiles, // Unused - commented out
+ } from '../utils/file-system.js';
 /**
  * Extract author name from package.json author field
  *

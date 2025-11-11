@@ -7,8 +7,8 @@
  *
  * @module github-search
  */
-import { createHttpClient, get, HttpClientError } from '../utils/http-client';
-import { config } from '../config/search-config';
+import { createHttpClient, get, HttpClientError } from '../utils/http-client.js';
+import { config } from '../config/search-config.js';
 /**
  * Cache for GitHub search results
  */

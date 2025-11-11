@@ -51,7 +51,8 @@
       "Bash(findstr:*)",
       "Bash($null)",
       "Bash(Select-String \"mock\")",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(node test-search.js:*)"
     ],
     "deny": [],
     "ask": []

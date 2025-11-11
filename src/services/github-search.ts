@@ -8,9 +8,9 @@
  * @module github-search
  */
 
-import { MCPSearchResult } from '../types/mcp-search';
-import { createHttpClient, get, HttpClientError } from '../utils/http-client';
-import { config } from '../config/search-config';
+import { MCPSearchResult } from '../types/mcp-search.js';
+import { createHttpClient, get, HttpClientError } from '../utils/http-client.js';
+import { config } from '../config/search-config.js';
 
 /**
  * GitHub repository response from API
