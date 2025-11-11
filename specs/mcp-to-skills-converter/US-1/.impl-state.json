@@ -5,7 +5,7 @@
   "featureTitle": "MCP to Skills Converter",
   "branch": "feature/US-1",
   "startedAt": "2025-11-11T16:30:00Z",
-  "lastUpdated": "2025-11-11T23:50:00Z",
+  "lastUpdated": "2025-11-12T00:20:00Z",
   "status": "in_progress",
   "tasks": {
     "TASK-1.1": {
@@ -91,9 +91,10 @@
       "githubIssue": 14
     },
     "TASK-1.15": {
-      "status": "pending",
+      "status": "completed",
       "assignedAgent": "testing-agent",
-      "githubIssue": 15
+      "githubIssue": 15,
+      "completedAt": "2025-11-12T00:20:00Z"
     },
     "TASK-1.16": {
       "status": "pending",
@@ -199,11 +200,11 @@
   ],
   "progress": {
     "totalTasks": 18,
-    "completed": 13,
+    "completed": 14,
     "inProgress": 0,
-    "pending": 5,
+    "pending": 4,
     "blocked": 0,
-    "percentComplete": 72.22
+    "percentComplete": 77.78
   },
   "currentWave": 6,
   "executionWaves": [
