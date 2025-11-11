@@ -24,6 +24,7 @@ import {
   SelectionResult,
   SelectionPromptOptions,
 } from './selection-prompt.js';
+import { validateQuery } from '../utils/input-validator.js';
 
 /**
  * Options for the search command
@@ -102,15 +103,25 @@ export async function searchCommand(
   // Determine if we should use color (enabled by default unless explicitly disabled)
   const useColor = !noColor;
 
-  // Validate query
-  if (!query || query.trim().length === 0) {
+  // Validate and sanitize query
+  const validationResult = validateQuery(query, {
+    minLength: 1,
+    maxLength: 100,
+    allowSpecialChars: true,
+    strict: false,
+  });
+
+  if (!validationResult.valid) {
     const errorMessage = formatSearchError(
-      new Error('Search query cannot be empty'),
+      new Error(validationResult.error || 'Invalid search query'),
       useColor
     );
     console.error(errorMessage);
-    throw new Error('Search query cannot be empty');
+    throw new Error(validationResult.error || 'Invalid search query');
   }
+
+  // Use sanitized query for search
+  const sanitizedQuery = validationResult.sanitized!;
 
   // Configure MCP finder
   const finderConfig: MCPFinderConfig = {
@@ -126,22 +137,22 @@ export async function searchCommand(
   let spinner: Ora | undefined;
   if (!verbose) {
     spinner = ora({
-      text: `Searching for MCPs matching "${query}"...`,
+      text: `Searching for MCPs matching "${sanitizedQuery}"...`,
       color: 'cyan',
     }).start();
   }
 
   try {
-    // Execute search
-    const results = await findMCPs(query, finderConfig);
+    // Execute search with sanitized query
+    const results = await findMCPs(sanitizedQuery, finderConfig);
 
     // Stop spinner on success
     if (spinner) {
       spinner.succeed(`Search completed`);
     }
 
-    // Display results
-    displayResults(query, results, {
+    // Display results (use sanitized query for display)
+    displayResults(sanitizedQuery, results, {
       color: useColor,
       showScores,
       maxResults,

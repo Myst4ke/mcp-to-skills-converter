@@ -24,6 +24,12 @@ import {
   RetryConfig,
 } from '../utils/error-handler.js';
 import { Cache, CacheConfig, getGlobalCache } from './cache.js';
+import {
+  validateQuery,
+  validateQueryStrict,
+  ValidationLogger,
+  QueryValidationOptions,
+} from '../utils/input-validator.js';
 
 /**
  * Configuration for MCP Finder
@@ -265,12 +271,19 @@ export async function findMCPs(
     enableCache = true,
   } = config;
 
-  // Validate query
-  if (!query || query.trim().length === 0) {
-    throw new Error('Search query cannot be empty');
+  // Validate and sanitize query
+  const validationResult = validateQuery(query, {
+    minLength: 1,
+    maxLength: 100,
+    allowSpecialChars: true,
+    strict: false,
+  });
+
+  if (!validationResult.valid) {
+    throw new Error(validationResult.error || 'Invalid search query');
   }
 
-  const trimmedQuery = query.trim();
+  const trimmedQuery = validationResult.sanitized!;
 
   // Initialize cache
   const cache = enableCache ? getGlobalCache(cacheConfig) : null;
