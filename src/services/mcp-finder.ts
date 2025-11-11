@@ -15,6 +15,14 @@ import { fuzzySearch } from './fuzzy-search.js';
 import { createNpmRegistryService, NpmRegistryConfig } from './npm-registry.js';
 import { searchGitHub } from './github-search.js';
 import { scanLocalMCPs, ScanOptions } from './local-scanner.js';
+import {
+  withRetry,
+  wrapError,
+  AllSourcesFailedError,
+  ErrorLogger,
+  defaultErrorLogger,
+  RetryConfig,
+} from '../utils/error-handler.js';
 
 /**
  * Configuration for MCP Finder
@@ -38,6 +46,12 @@ export interface MCPFinderConfig {
   includeNpm?: boolean;
   /** Include local scan (default: true) */
   includeLocal?: boolean;
+  /** Error logger for handling errors */
+  errorLogger?: ErrorLogger;
+  /** Retry configuration for failed requests */
+  retry?: RetryConfig;
+  /** Fallback to local search if online sources fail (default: true) */
+  fallbackToLocal?: boolean;
 }
 
 /**
@@ -186,10 +200,13 @@ function mergeResults(sourceResults: SourceSearchResult[]): MCPSearchResult[] {
  *
  * Features:
  * - Parallel execution using Promise.allSettled (no single point of failure)
+ * - Exponential backoff retry for transient failures (max 3 attempts)
  * - Graceful handling of partial failures (continues if some sources fail)
+ * - Automatic fallback to local search if all online sources fail
  * - Deduplication by normalized name with preference for local installations
  * - Fuzzy matching on merged results for better relevance
  * - Source information included for each result
+ * - Comprehensive error logging and user-friendly error messages
  *
  * @param query - Search query string
  * @param config - Finder configuration options
@@ -236,6 +253,9 @@ export async function findMCPs(
     includeGitHub = true,
     includeNpm = true,
     includeLocal = true,
+    errorLogger = defaultErrorLogger,
+    retry: retryConfig,
+    fallbackToLocal = true,
   } = config;
 
   // Validate query
@@ -258,7 +278,7 @@ export async function findMCPs(
   const searchPromises: Promise<MCPSearchResult[]>[] = [];
   const sourceNames: Array<'npm' | 'github' | 'local'> = [];
 
-  // npm search
+  // npm search with retry
   if (includeNpm) {
     sourceNames.push('npm');
     searchPromises.push(
@@ -266,13 +286,23 @@ export async function findMCPs(
         if (verbose) {
           logger('  Searching npm registry...');
         }
-        const npmService = createNpmRegistryService(npmConfig);
-        return npmService.search(trimmedQuery);
+        try {
+          return await withRetry(
+            async () => {
+              const npmService = createNpmRegistryService(npmConfig);
+              return npmService.search(trimmedQuery);
+            },
+            retryConfig,
+            errorLogger
+          );
+        } catch (error) {
+          throw wrapError(error, 'npm', 'npm registry search failed');
+        }
       })()
     );
   }
 
-  // GitHub search
+  // GitHub search with retry
   if (includeGitHub) {
     sourceNames.push('github');
     searchPromises.push(
@@ -280,12 +310,20 @@ export async function findMCPs(
         if (verbose) {
           logger('  Searching GitHub...');
         }
-        return searchGitHub(trimmedQuery, { token: githubToken });
+        try {
+          return await withRetry(
+            async () => searchGitHub(trimmedQuery, { token: githubToken }),
+            retryConfig,
+            errorLogger
+          );
+        } catch (error) {
+          throw wrapError(error, 'github', 'GitHub search failed');
+        }
       })()
     );
   }
 
-  // Local scan
+  // Local scan (no retry needed for local operations)
   if (includeLocal) {
     sourceNames.push('local');
     searchPromises.push(
@@ -293,7 +331,11 @@ export async function findMCPs(
         if (verbose) {
           logger('  Scanning local installations...');
         }
-        return scanLocalMCPs({ ...localConfig, verbose: false });
+        try {
+          return await scanLocalMCPs({ ...localConfig, verbose: false });
+        } catch (error) {
+          throw wrapError(error, 'local', 'Local scan failed');
+        }
       })()
     );
   }
@@ -322,10 +364,12 @@ export async function findMCPs(
 
         if (verbose) {
           logger(`  ✗ ${source}: ${errorMessage}`);
-        } else {
-          // Log errors even in non-verbose mode
-          console.warn(`[MCP Finder] ${source} search failed: ${errorMessage}`);
         }
+
+        // Log errors using error logger
+        errorLogger.warn(
+          `${source} search failed: ${errorMessage}`
+        );
 
         return {
           source,
@@ -339,9 +383,39 @@ export async function findMCPs(
   // Check if all searches failed
   const allFailed = sourceResults.every((result) => result.status === 'rejected');
   if (allFailed) {
-    throw new Error(
-      'All search sources failed. Please check your network connection and try again.'
-    );
+    // Check if we should fallback to local search
+    if (fallbackToLocal && !includeLocal) {
+      if (verbose) {
+        logger('\n⚠️  All online sources failed. Falling back to local search...');
+      }
+      errorLogger.warn('All online sources failed, attempting local search fallback');
+
+      try {
+        const localResults = await scanLocalMCPs({ ...localConfig, verbose: false });
+        if (localResults.length > 0) {
+          const fuzzyResults = fuzzySearch(trimmedQuery, localResults, {
+            maxResults,
+            threshold: 0.4,
+          });
+
+          if (verbose) {
+            logger(`✓ Found ${fuzzyResults.length} results locally`);
+          }
+
+          return fuzzyResults;
+        }
+      } catch (fallbackError) {
+        errorLogger.error('Local search fallback also failed', fallbackError as Error);
+      }
+    }
+
+    // Collect failed sources for detailed error
+    const failedSources = sourceResults.map((result) => ({
+      source: result.source,
+      error: result.error || 'Unknown error',
+    }));
+
+    throw new AllSourcesFailedError(failedSources);
   }
 
   // Merge results from all sources
